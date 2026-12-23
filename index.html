@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fcf9f2">
+  <meta name="robots" content="noindex,nofollow">
+  <title>홍준이가 아원이에게 · 2026년 크리스마스 이브</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%239a3637' d='M16 29C-9 12 7-3 16 9C25-3 41 12 16 29Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="book.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="letter" viewBox="0 0 48 40">
+      <g stroke-linejoin="round" stroke-linecap="round" transform="rotate(-10 22 22)">
+        <path d="M6 13l16-10 16 10v21H6z" fill="#eee2cf" stroke="#88513b" stroke-width="1.4"/>
+        <path d="M10 19V8h24v13L21 29z" stroke="#b29371" stroke-width="1.2" fill="#fffdf6"/>
+        <path d="M33 19Q35 11 44 6" fill="none" stroke="#5c653d" stroke-width="1.5"/>
+        <path d="M37 12Q35 6 38 3Q41 7 37 12M39 11Q44 7 47 11Q42 14 39 11M34 16Q31 15 30 9Q34 9 34 16" fill="#5c775b"/>
+        <circle cx="33" cy="6" r="2" fill="#ab3c39"/>
+        <circle cx="30" cy="8" r="1.7" fill="#b43533"/>
+        <path d="M6 13l16 11 16-11v21H6z" fill="#fffbec" stroke="#88513b" stroke-width="1.4"/>
+        <path d="M6.5 33.5L19 22m7 .3L37.4 33" fill="none" stroke="#b29371" stroke-width="1.15"/>
+        <path d="M22 29C8 19 19 15 22 21C26 14 36 21 22 29Z" fill="#a23234"/>
+      </g>
+    </symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M9 17.5V5l11-2v12.5M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="fir" viewBox="0 0 56 22">
+      <g fill="none" stroke="#868955" stroke-linecap="round">
+        <path d="M9 13Q25 9 47 12" stroke-width="1.3"/>
+        <path d="M40 11l-9-8m4 8L25 5m5 6L19 6m6 5L15 8m4 3L9 10m31 2-8 7m3-7-9 5m4-5-11 5m6-5-11 4m6-4-10 3"/>
+      </g>
+      <circle cx="44.5" cy="8.3" r="2.8" fill="#ab4140"/><circle cx="48.8" cy="12.4" r="2.8" fill="#922827"/><circle cx="43" cy="14.2" r="2.4" fill="#bd5550"/>
+    </symbol>
+  </svg>
+  <main class="book" id="book">
+    <header>
+      <button id="home" type="button" aria-label="홍준이가 아원이에게, 표지로 돌아가기"><svg aria-hidden="true"><use href="#letter"/></svg>아원이에게</button>
+      <div class="tools">
+        <button type="button" id="sound" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#note"/></svg>
+          <span>음악 켜기</span>
+        </button>
+        <i aria-hidden="true"></i>
+        <button type="button" id="contents" aria-haspopup="dialog" aria-controls="toc">
+          <svg class="icon" aria-hidden="true"><use href="#list"/></svg>목차
+        </button>
+      </div>
+    </header>
+    <article id="page" class="cover">
+      <div class="scene">
+        <img id="picture" src="assets/cover.webp" alt="" draggable="false" fetchpriority="high">
+        <button type="button" id="film" aria-haspopup="dialog" aria-controls="cinema">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2q0-1.8 1.7-.9l10 6q1.3.9 0 1.8l-10 6Q3 15.8 3 14z"/></svg>
+          <span id="film-label">영상으로 보기</span> <span id="duration">1:12</span>
+        </button>
+      </div>
+      <div class="words" aria-live="polite" aria-atomic="true">
+        <div class="chapter"><svg aria-hidden="true"><use href="#fir"/></svg><span id="chapter"></span><svg aria-hidden="true"><use href="#fir"/></svg></div>
+        <h1 id="title">홍준이가 아원이에게</h1>
+        <div id="copy"><p>사랑하는 마음을 담아</p></div>
+      </div>
+      <nav aria-label="책장 넘기기">
+        <button type="button" class="start" id="start">첫 장 펼치기<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="pager">
+          <button id="prev" type="button" aria-label="이전 쪽"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div id="pages"></div>
+          <button id="next" type="button" aria-label="다음 쪽"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </nav>
+    </article>
+    <p id="notice" role="status"></p>
+    <noscript>브라우저에서 자바스크립트를 켜면 책장을 넘길 수 있어요.</noscript>
+  </main>
+  <dialog id="toc" aria-labelledby="toc-title">
+    <div class="toc-heading"><h2 id="toc-title">목차</h2><button class="close" type="button" aria-label="목차 닫기"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></div>
+    <div id="toc-items"></div>
+  </dialog>
+  <dialog id="cinema" aria-label="홍준이가 아원이에게 영상">
+    <div class="screen-head"><span>홍준이가 아원이에게</span><button class="close" type="button" aria-label="영상 닫기"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></div>
+    <video id="movie" playsinline preload="none" src="assets/eve.mp4" aria-label="한글 자막과 피아노 연주가 있는 1분 12초 영상"></video>
+    <div class="transport">
+      <button id="toggle" type="button" aria-label="영상 재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 2L18 10 4 18Z"/></svg></button>
+      <input id="seek" type="range" min="0" max="72" value="0" step="0.1" aria-label="재생 위치">
+      <span id="time" aria-hidden="true">0:00 / 1:12</span>
+      <button id="mute" type="button" aria-label="영상 소리 끄기"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+      <button id="expand" type="button" aria-label="전체 화면"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
+    </div>
+    <p id="film-error" role="status"></p>
+  </dialog>
+  <audio id="music" loop src="assets/eve.mp3" preload="none"></audio>
+  <script src="story.js"></script>
+  <script src="book.js"></script>
+</body>
+</html>
