@@ -1,10 +1,8 @@
 // 한 챕터를 여러 쪽으로 나누어도 목차에서는 한 번만 보여 준다.
-// 영상의 시작 시각은 초 단위다.
 const chapters = [
   {
     title: '홍준이가 아원이에게',
     label: '2026. 12. 24',
-    start: 0,
     pages: [{
       image: 'assets/cover.webp',
       alt: '눈 내린 책방 앞, 초록 목도리를 두른 배코가 빨간 목도리를 두른 푸루에게 하트가 붙은 편지를 건넨다.',
@@ -14,7 +12,6 @@ const chapters = [
   {
     title: '일상',
     label: 'Chapter 1.',
-    start: 0,
     pages: [
       {
         image: 'assets/page1.webp',
@@ -38,7 +35,6 @@ const chapters = [
   {
     title: '고민',
     label: 'Chapter 2.',
-    start: 36,
     pages: [
       {
         image: 'assets/page3.webp',
@@ -58,6 +54,79 @@ const chapters = [
           '하루하루를 더 충실하게 보내고,\n회사에서도 일을 하나하나 더 신중하게\n처리해야겠다고 그날 마음먹었어.',
           '평범한 어느 날에도 너한테\n불쑥 이런 말을 건네고 싶어서.',
           '“아원아, 오늘 퇴근하고 영화 한 편 볼까?”'
+        ]
+      }
+    ]
+  },
+  {
+    title: '색칠',
+    label: 'Chapter 3.',
+    pages: [
+      {
+        image: 'assets/page5.webp',
+        alt: '햇살이 드는 카페에서 딸기 케이크를 앞에 두고 푸루를 떠올리는 배코.',
+        paragraphs: [
+          '늘 같은 하루를 보내다가도\n문득 네 얼굴이 떠올라.',
+          '예쁜 곳에 가거나 맛있는 걸 먹을 때면\n이런 생각을 하곤 해.',
+          '‘다음엔 너랑 꼭 같이 와야지.’'
+        ]
+      },
+      {
+        image: 'assets/page6.webp',
+        alt: '푸루와 배코가 나란히 앉아 스케치북에 빨간 하트를 함께 칠한다.',
+        paragraphs: [
+          '사랑은 그렇게\n내 일상에 너의 색을 칠하는 일인가 봐.'
+        ]
+      }
+    ]
+  },
+  {
+    title: '노래',
+    label: 'Chapter 4.',
+    pages: [
+      {
+        image: 'assets/page7.webp',
+        alt: '노래방에서 마이크를 들고 노래하는 배코와 옆에서 박수를 치는 푸루.',
+        paragraphs: [
+          '하루는 네가 나한테 물었지.',
+          '“노래방에 가면 어떤 노래 불러?”',
+          '그땐 엠씨더맥스 노래를 좋아해서\n부른다고만 했어.'
+        ]
+      },
+      {
+        image: 'assets/page8.webp',
+        alt: '소파에 나란히 앉아 이어폰을 한쪽씩 나눠 끼고 노래를 듣는 푸루와 배코.',
+        paragraphs: ['여기, 내가 좋아하는 노래들이야!'],
+        songs: [
+          { artist: '#안녕', title: '한 걸음씩 멀어지는 너에게' },
+          { artist: '엠씨더맥스', title: '사랑해요' },
+          { artist: '윤종신', title: '좋니' },
+          { artist: '이승기', title: '되돌리다' },
+          { artist: '더크로스', title: '당신을 위하여' }
+        ]
+      }
+    ]
+  },
+  {
+    title: '소망',
+    label: 'Chapter 5.',
+    pages: [
+      {
+        image: 'assets/page9.webp',
+        alt: '겨울 바닷가에서 두 손을 모으고 새해 소망을 비는 푸루와 배코.',
+        paragraphs: [
+          '나, 새해에 바라는 게 하나 있어.',
+          '아원아, 너랑 행복하고 건강하게 지내면서\n서로 사랑하는 거야.',
+          '그거 하나면 이 세상 그 누구도\n부럽지 않을 것 같아.'
+        ]
+      },
+      {
+        image: 'assets/page10.webp',
+        alt: '눈 내리는 책방 앞에서 편지를 펼쳐 든 푸루와 배코가 볼을 맞대고 웃는다.',
+        paragraphs: [
+          '너랑 있으면 매일 조금 더 나은\n내가 되고 싶어.',
+          '언제나 네 편에서 널 사랑할게.',
+          '마음을 다해 사랑해.'
         ]
       }
     ]
