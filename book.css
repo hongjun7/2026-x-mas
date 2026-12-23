@@ -4,7 +4,7 @@
   --ink:#302720;
   --wine:#912d35;
   --line:#ded4c3;
-  --turn-time:.5s;
+  --fade-time:1.6s;
   font-family:Gaegu,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
   font-synthesis:none;
   background:var(--paper);color:var(--ink);
@@ -61,24 +61,24 @@ nav{margin-top:clamp(22px,3.6svh,44px);display:flex;justify-content:center}
   background:var(--wine);color:#fffcf5;box-shadow:0 4px 10px -5px #50111877;transition:background .2s;
 }
 .start svg{transition:transform .25s;width:22px;height:22px}
-.pager,#pages{display:flex;align-items:center;justify-content:center}
+.pager,.pages{display:flex;align-items:center;justify-content:center}
 .cover .pager,.sheet:not(.cover) .start{display:none}
 .pager{gap:clamp(6px,26vw - 87px,22px);max-width:100%}
-#prev,#next{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);color:var(--wine)}
-#next{background:var(--wine);color:white;border-color:transparent}
-#prev svg{transform:scaleX(-1)}
-#pages{flex:1;min-width:0}
-#pages button{width:clamp(24px,6.3vw,28px);height:44px}
-#pages button::before{content:'';width:7px;height:7px;border-radius:12px;background:#d4c8b6;transition:width .24s,background .24s}
-#pages button[aria-current]::before{background:var(--wine);width:21px}
+.prev,.next{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);color:var(--wine)}
+.next{background:var(--wine);color:white;border-color:transparent}
+.prev svg{transform:scaleX(-1)}
+.pages{flex:1;min-width:0}
+.pages button{width:clamp(24px,6.3vw,28px);height:44px}
+.pages button::before{content:'';width:7px;height:7px;border-radius:12px;background:#d4c8b6;transition:width .24s,background .24s}
+.pages button[aria-current]::before{background:var(--wine);width:21px}
 #notice{font-size:18px;text-align:center;color:var(--wine)}
 #notice:not(:empty){margin-top:16px}
 @media (hover:hover){
   #sound:hover{border-color:var(--wine)}
-  .start:hover,#next:hover{background:#73202b}
+  .start:hover,.next:hover{background:#73202b}
   .start:hover svg{transform:translateX(4px)}
-  #prev:hover,#home:enabled:hover{background:#b59a7b2b}
-  #pages button:hover::before{background:#a45b58}
+  .prev:hover,#home:enabled:hover{background:#b59a7b2b}
+  .pages button:hover::before{background:#a45b58}
 }
 @media (min-width:761px) and (max-height:740px){
   header{height:clamp(62px,10svh,74px)}
@@ -124,7 +124,7 @@ nav{margin-top:clamp(22px,3.6svh,44px);display:flex;justify-content:center}
 .sheet:not(.cover) .copy p+p{margin-top:.45em}
 .sheet:not(.cover) nav{margin-top:clamp(18px,2.6svh,28px)}
 .sheet:not(.cover) .copy p:last-child:nth-child(n+3),
-.sheet:not(.cover) .copy p:only-child{
+.sheet:not(.cover) .closing p:last-child{
   color:var(--wine);
 }
 .sheet:not(.cover) .copy p:only-child{padding:1em 0;font-size:1.13em;line-height:1.6}
@@ -157,9 +157,9 @@ nav{margin-top:clamp(22px,3.6svh,44px);display:flex;justify-content:center}
 }
 @media(max-width:480px){
   .cover .scene{height:min(42svh,88vw)}
-  #prev,#next{flex-shrink:0;width:43px;height:43px}
-  #pages button::before{width:6px;height:6px}
-  #pages button[aria-current]::before{width:16px}
+  .prev,.next{flex-shrink:0;width:43px;height:43px}
+  .pages button::before{width:6px;height:6px}
+  .pages button[aria-current]::before{width:16px}
   .songs li{grid-template-columns:1.5em 4.6em 1fr;padding-inline:0}
 }
 
@@ -189,28 +189,21 @@ nav{margin-top:clamp(22px,3.6svh,44px);display:flex;justify-content:center}
   .sheet:not(.cover) .chapter{margin:3px auto 10px}
 }
 
-/* The paper edge crosses the previous card without moving either illustration. */
-.turn{
-  position:absolute;left:50%;transform:translateX(-50%);overflow:hidden;
-  border-radius:6px;pointer-events:none;
+/* Let the paper show softly between pictures. Fade the lines separately
+   so the reader never sees two paragraphs printed over one another. */
+.turn{position:absolute;inset-inline:0;width:100%;pointer-events:none}
+#page:has(+ .turn.waiting){opacity:0}
+#page:has(+ .turn:not(.waiting)) .scene,
+.turn:not(.waiting) .scene{animation:picture-in var(--fade-time) ease-in-out both}
+#page:has(+ .turn:not(.waiting)) :is(.words,nav),
+.turn:not(.waiting) :is(.words,nav){animation:words-in var(--fade-time) ease-in-out both}
+.turn:not(.waiting) :is(.scene,.words,nav){animation-direction:reverse}
+@keyframes picture-in{
+  0%,23%{opacity:0;filter:blur(5px)}
+  76%{filter:blur(0)}
+  100%{opacity:1}
 }
-.turn-face{height:100%;background:#fffdf8}
-.turn::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent 33%,#b6845120 40%,#fffaf3db 47.5%,
-    #fffef8 49.7%,#d9bfa4 50%,#4a2a1645 50.3%,#56351918 55%,transparent 64%);
-  mask-image:linear-gradient(black 82%,transparent);
-}
-.turn-face,.turn::after{animation:turn-page var(--turn-time) cubic-bezier(.28,.64,.32,1) both}
-.turn::after{animation-name:turn-light}
-.turn.back .turn-face{animation-name:turn-back}
-.turn.back::after{scale:-1 1}
-#page:has(+ .turn) nav{animation:turn-controls var(--turn-time) ease-out}
-@keyframes turn-controls{0%,60%{opacity:0}100%{opacity:1}}
-@keyframes turn-page{from{clip-path:inset(0)}to{clip-path:inset(0 100% 0 0)}}
-@keyframes turn-back{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
-@keyframes turn-light{
-  0%{transform:translateX(50%);opacity:0}
-  15%,70%{opacity:1}
-  100%{transform:translateX(-50%);opacity:0}
+@keyframes words-in{
+  0%,56%{opacity:0}
+  94%,100%{opacity:1}
 }

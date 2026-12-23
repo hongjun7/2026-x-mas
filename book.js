@@ -30,32 +30,39 @@ function songList(songs) {
   }
   return list
 }
-// A decorative copy lets the live heading and controls update immediately.
+// Keep the outgoing card visible until the next picture is decoded.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-function turnPage(previous, back) {
-  const turn = document.createElement('div')
-  turn.className = back ? 'turn back' : 'turn'
-  turn.inert = true
-  turn.setAttribute('aria-hidden', 'true')
-  turn.style.top = page.offsetTop + 'px'
-  previous.querySelector('nav').remove()
+function snapshot() {
+  const outgoing = $('book').querySelector('.turn')
+  // Rapid taps can skip a picture that has not appeared yet.
+  const keep = outgoing && getComputedStyle(outgoing.querySelector('.scene')).opacity > .5
+  const previous = (keep ? outgoing : page).cloneNode(true)
+  outgoing?.remove()
   previous.removeAttribute('id')
   previous.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'))
-  const face = document.createElement('div')
-  face.className = 'turn-face'
-  face.append(previous)
-  turn.append(face)
-  page.after(turn)
-  turn.style.width = page.classList.contains('cover') || previous.classList.contains('cover')
-    ? '100%' : page.offsetWidth + 'px'
-  turn.style.height = Math.max(previous.offsetHeight, page.querySelector('nav').offsetTop - page.offsetTop) + 'px'
-  face.onanimationend = face.onanimationcancel = () => turn.remove()
+  previous.inert = true
+  previous.setAttribute('aria-hidden', 'true')
+  previous.classList.add('turn', 'waiting')
+  return previous
 }
+async function dissolve(previous) {
+  previous.style.top = page.offsetTop + 'px'
+  page.after(previous)
+  try {
+    await $('picture').decode()
+  } catch {
+    previous.remove()
+    return
+  }
+  if (!previous.isConnected) return
+  const scene = previous.querySelector('.scene')
+  scene.onanimationend = scene.onanimationcancel = () => previous.remove()
+  previous.classList.remove('waiting')
+}
+reducedMotion.addEventListener('change', () => $('book').querySelector('.turn')?.remove())
 function show(to) {
   if (to < 0 || to > last || to === index) return
-  $('book').querySelector('.turn')?.remove()
-  const previous = index >= 0 && !reducedMotion.matches ? page.cloneNode(true) : null
-  const back = to < index
+  const previous = index >= 0 && !reducedMotion.matches ? snapshot() : null
   const viaButton = document.activeElement?.closest('nav')
   const entry = story[to]
   const { chapter } = entry
@@ -68,6 +75,7 @@ function show(to) {
   $('pages').children[index - 1]?.setAttribute('aria-current', 'page')
   $('date').hidden = index !== 0
   $('title').textContent = index === 0 ? chapter.title : chapter.label + ' ' + chapter.title
+  $('copy').classList.toggle('closing', entry.offset === chapter.pages.length - 1)
   $('copy').replaceChildren(...entry.paragraphs.map(text => {
     const p = document.createElement('p')
     p.textContent = text
@@ -79,7 +87,7 @@ function show(to) {
   if (viaButton && !document.activeElement.getClientRects().length) {
     $(index ? 'next' : 'start').focus({ preventScroll:true })
   }
-  if (previous) turnPage(previous, back)
+  if (previous) dissolve(previous)
   if (window.scrollY > 10) window.scrollTo(0,0)
 }
 $('home').onclick = () => show(0)
