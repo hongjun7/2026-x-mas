@@ -30,8 +30,32 @@ function songList(songs) {
   }
   return list
 }
+// A decorative copy lets the live heading and controls update immediately.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+function turnPage(previous, back) {
+  const turn = document.createElement('div')
+  turn.className = back ? 'turn back' : 'turn'
+  turn.inert = true
+  turn.setAttribute('aria-hidden', 'true')
+  turn.style.top = page.offsetTop + 'px'
+  previous.querySelector('nav').remove()
+  previous.removeAttribute('id')
+  previous.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'))
+  const face = document.createElement('div')
+  face.className = 'turn-face'
+  face.append(previous)
+  turn.append(face)
+  page.after(turn)
+  turn.style.width = page.classList.contains('cover') || previous.classList.contains('cover')
+    ? '100%' : page.offsetWidth + 'px'
+  turn.style.height = Math.max(previous.offsetHeight, page.querySelector('nav').offsetTop - page.offsetTop) + 'px'
+  face.onanimationend = face.onanimationcancel = () => turn.remove()
+}
 function show(to) {
   if (to < 0 || to > last || to === index) return
+  $('book').querySelector('.turn')?.remove()
+  const previous = index >= 0 && !reducedMotion.matches ? page.cloneNode(true) : null
+  const back = to < index
   const viaButton = document.activeElement?.closest('nav')
   const entry = story[to]
   const { chapter } = entry
@@ -42,8 +66,8 @@ function show(to) {
   $('home').disabled = index === 0
   $('pages').querySelector('[aria-current]')?.removeAttribute('aria-current')
   $('pages').children[index - 1]?.setAttribute('aria-current', 'page')
-  $('title').textContent = chapter.title
-  $('chapter').textContent = chapter.label
+  $('date').hidden = index !== 0
+  $('title').textContent = index === 0 ? chapter.title : chapter.label + ' ' + chapter.title
   $('copy').replaceChildren(...entry.paragraphs.map(text => {
     const p = document.createElement('p')
     p.textContent = text
@@ -55,6 +79,7 @@ function show(to) {
   if (viaButton && !document.activeElement.getClientRects().length) {
     $(index ? 'next' : 'start').focus({ preventScroll:true })
   }
+  if (previous) turnPage(previous, back)
   if (window.scrollY > 10) window.scrollTo(0,0)
 }
 $('home').onclick = () => show(0)
@@ -79,7 +104,7 @@ page.addEventListener('touchend', e => {
 }, {passive:true})
 page.addEventListener('touchcancel', () => { touch = null })
 
-// The MP3 is already mastered at 50% gain. Keep the listener's preference
+// The MP3 is already mastered at 25% gain. Keep the listener's preference
 // separate from playback while the browser waits for the first gesture.
 const sound = $('sound')
 function playMusic() {
@@ -106,5 +131,6 @@ for (const event of ['click', 'touchend', 'keydown']) {
   document.addEventListener(event, unlockMusic, { capture: true, passive: true })
 }
 
+$('date').textContent = chapters[0].label
 show(0)
 playMusic()
